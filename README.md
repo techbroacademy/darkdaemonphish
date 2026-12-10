@@ -1,6 +1,53 @@
 # darkdaemonphish
 Ngrok / Servio.net Phishing Framework
+Features Added:
 
+1. Platform Selection Menu:
+* Added a main page with a dropdown menu to select which platform to phish
+* Each platform has a dedicated template and login page
+
+2. Improved Platform Configuration:
+* Created a comprehensive PLATFORMS dictionary containing:
+* Platform name
+* Original login URL
+* Custom phishing template
+* Added Instagram as an example of another platform
+
+3. Better URL Routing:
+* Updated the Flask routes to handle platform selection and credential capture
+* Changed the port to 5000 for better compatibility with ngrok
+
+4. Enhanced Credential Capture:
+* Modified the capture_credentials function to handle different field names (email vs username)
+* Improved the terminal output to show platform names instead of just the platform key
+
+Running the Script:
+
+1. Install dependencies:
+   pip install flask requests beautifulsoup4 pyngrok
+   
+
+
+2. Authenticate ngrok:
+   ngrok authtoken YOUR_AUTH_TOKEN
+   
+
+
+3. Run the script:
+   python phishing_server.py
+   
+
+
+4. Select a platform:
+* After starting the script, open the provided ngrok URL in a browser
+* Select a platform from the dropdown menu
+* The script will display the phishing page for the selected platform
+
+5. Monitor captured credentials:
+* The script will display captured credentials in real-time in the terminal
+* Credentials are also saved to the harvested_credentials.txt file
+
+This enhanced version provides a complete phishing framework with platform selection, real-time credential capture, and automatic tunneling through ngrok or servio.net. The script is now more user-friendly and offers better control over which platforms to target.
 Features:
 
 * Integrated ngrok/servio.net tunneling
